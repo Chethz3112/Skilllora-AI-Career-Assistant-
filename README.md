@@ -1,116 +1,160 @@
-# Skillora AI — AI-Powered Career Assistant Platform
+🚀 Skillora AI Career Assistant
 
-Skillora AI is a modern, futuristic, full-stack AI career assistant platform designed specifically for engineering graduates and placement candidates. Transforming the original concept into a professional, modular SaaS architecture, Skillora AI combines automated resume auditing, NLP-based ATS grading, speech-integrated interview practices, and live job vacancy matching.
+An advanced AI-powered career assistant platform designed to help students and job seekers prepare for placements, build resumes, improve interview skills, and accelerate career growth using modern AI technologies.
 
----
 
-## 🚀 Core Features
+📌 Overview
 
-1. **Complete UI Redesign**: Fully responsive glassmorphic dark-theme dashboard powered by React + Tailwind CSS with custom data visualization charts (Recharts).
-2. **Multi-Agent AI Architecture**: 7 modular Python-based AI agents managing career operations.
-3. **Voice-Based Mock Interview**: Interactive verbal questions using native Speech Synthesis (TTS) and real-time Speech Recognition (STT).
-4. **Enhanced ATS Scoring**: Granular NLP score breakdown checking grammar, keyword densities, formatting, and action verbs.
-5. **Real-time Job Recommendations**: Active junior engineer placement search mapping extracted resume skills to real Indian vacancies via Adzuna's API.
-6. **AI Career Roadmap**: 3-month month-by-month skill roadmap compiler suggesting portfolio projects and certifications.
-7. **GitHub Profile Analyzer**: Automated public repository scanning, tallies programming languages, and delivers custom profile recommendations.
-8. **Secure Authentication & DB**: Custom Firebase client credentials syncing with a backend performance reports tracking database.
+Skillora AI Career Assistant is a smart career guidance platform that provides AI-driven tools for:
+Resume Analysis
+ATS Resume Scoring
+AI Mock Interviews
+Career Recommendations
+Skill Assessment
+Personalized Learning Suggestions
+Job Preparation Assistance
 
----
+The platform is built with a modern full-stack architecture and focuses on improving placement preparation for engineering students and fresh graduates.
 
-## 🛠️ Technology Stack
 
-- **Frontend**: React (Vite), Tailwind CSS, Recharts, Lucide Icons, JsPDF, Firebase SDK
-- **Backend**: FastAPI (Python), Uvicorn, Pydantic Settings, Google Generative AI (Gemini), Httpx
-- **Auth & Database**: Firebase Auth, Local file-based JSON report tracking
+✨ Features
+🧠 AI-Powered Resume Analysis
+Upload resumes
+Analyze resume quality
+Get ATS compatibility score
+Receive improvement suggestions
 
----
 
-## 📂 Production Folder Structure
+🎤 AI Mock Interview System
+Real-time interview questions
+Technical & HR interview practice
+AI-generated feedback
+Performance evaluation
 
-```
-skillora-ai/
-├── frontend/                     # React + Vite Frontend
-│   ├── src/
-│   │   ├── components/           # Reusable UI widgets
-│   │   ├── context/              # Auth context (Firebase & mock sandbox)
-│   │   ├── pages/                # Dashboards, Resume, Roadmaps, Interviews
-│   │   └── services/             # API connectors
-│   └── package.json
+
+📈 Career Guidance
+
+Personalized career suggestions
+Skill gap identification
+Recommended learning paths
+
+
+📚 Skill Enhancement
+
+Technology-based recommendations
+Project suggestions
+Placement preparation roadmap
+
+
+🔐 Secure Authentication
+User login/signup
+Protected routes
+Session management
+
+
+🎨 Modern Responsive UI
+Clean and professional interface
+Mobile responsive design
+Interactive dashboard
+
+
+🛠️ Tech Stack
+Frontend
+React.js
+Tailwind CSS
+Axios
+React Router
+Backend
+Node.js
+Express.js
+
+
+AI Integration
+
+Gemini AI / OpenAI APIs
+NLP-based analysis
+
+
+Database
+MongoDB
+
+
+📂 Project Structure
+
+Skillora-AI-Career-Assistant/
 │
-├── backend/                      # FastAPI Python Backend
-│   ├── app/
-│   │   ├── api/endpoints/        # Routers for each AI Agent
-│   │   ├── core/                 # Env and log configs
-│   │   ├── services/             # 7 Modular AI Agents
-│   │   └── main.py               # API main entry
-│   └── requirements.txt
-```
+├── frontend/
+│   ├── src/
+│   ├── public/
+│
+├── backend/
+│   ├── routes/
+│   ├── controllers/
+│   ├── models/
+│   ├── middleware/
+│
+├── README.md
+└── package.json
 
----
 
-## 💻 Local Setup & Development
+⚙️ Installation & Setup
 
-### 1. Backend Configuration
-Ensure Python 3.10+ is installed on your system.
+1️⃣ Clone the Repository
+git clone https://github.com/Chethz3112/Skillora-AI-Career-Assistant.git
 
-```bash
-# Navigate to backend
+2️⃣ Navigate to Project Folder
+cd Skillora-AI-Career-Assistant
+
+
+🔧 Backend Setup
+
 cd backend
-
-# Install python dependencies
-pip install -r requirements.txt
-
-# Rename .env.example to .env and configure keys
-cp .env.example .env
-
-# Run FastAPI server (defaults to http://127.0.0.1:8000)
-python run.py
-```
-
-### 2. Frontend Configuration
-Ensure Node.js 18+ is installed on your system.
-
-```bash
-# Navigate to frontend
-cd frontend
-
-# Install node dependencies
 npm install
+npm start
 
-# Launch React Dev Server
+Backend runs on:
+
+http://localhost:5000
+
+
+💻 Frontend Setup
+
+Open another terminal:
+
+cd frontend
+npm install
 npm run dev
-```
 
----
+Frontend runs on:
 
-## 🌐 API Configuration Guide
+http://localhost:5173
 
-To enable live AI features and active job listings, configure your keys in `backend/.env`:
 
-1. **Gemini API Key**: Retrieve a free key from [Google AI Studio](https://aistudio.google.com/) and paste it under `GEMINI_API_KEY`.
-2. **Adzuna API Credentials**: Register a free developer developer app at [Adzuna portal](https://developer.adzuna.com/) and populate `ADZUNA_APP_ID` and `ADZUNA_APP_KEY`.
+🔑 Environment Variables
 
-> [!NOTE]
-> If these environment keys are not configured, Skillora AI's robust base services will activate highly realistic, high-fidelity mock engines so that developers can test and preview the application instantly without any setup hurdles!
+Create a .env file inside backend folder:
 
----
+PORT=5000
+MONGO_URI=your_mongodb_url
+GEMINI_API_KEY=your_api_key
+JWT_SECRET=your_secret_key
 
-## ☁️ Deployment Ready
+🎯 Future Enhancements
 
-### Frontend (Vercel)
-The React frontend is configured for instantaneous deployment onto Vercel. Create a `vercel.json` and deploy:
-```json
-{
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
-}
-```
+Voice-based AI interviews
+AI career roadmap generator
+Job portal integration
+Real-time coding interview platform
+AI mentorship chatbot
 
-### Backend (Render / Railway)
-The FastAPI backend runs on Render or Railway using the starting command:
-```bash
-uvicorn app.main:app --host 0.0.0.0 --port $PORT
-```
 
----
+👩‍💻 Author
 
-*Developed with ❤️ for placement candidates.*
+Chethana M
+
+GitHub: https://github.com/Chethz3112
+
+
+📄 License
+
+This project is developed for educational and placement purposes.
