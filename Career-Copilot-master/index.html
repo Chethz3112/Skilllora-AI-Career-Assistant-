@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Copilot — For Indian Freshers</title>
+  <meta name="description"
+    content="AI-powered resume analyzer, JD matcher & mock interview for Indian PM, BA, SDE, Data Science, SEO freshers. 100% free & private." >
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+
+  <!-- Styles — order matters (cascade) -->
+  <link rel="stylesheet" href="src/styles/variables.css">
+  <link rel="stylesheet" href="src/styles/base.css">
+  <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/layout.css">
+  <link rel="stylesheet" href="src/styles/statsPanel.css">
+  <link rel="stylesheet" href="src/styles/roastCard.css">
+  <link rel="stylesheet" href="src/styles/statsPanel.css">
+  <link rel="stylesheet" href="src/styles/statsPanel.css">
+
+  <!-- Vercel Analytics -->
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+
+  <!-- Vercel Speed Insights -->
+  <script>window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
+</head>
+
+<body>
+
+  <!-- ── TOPBAR ────────────────────────────────────────────────────────────── -->
+<header class="topbar">
+  <button type="button" class="hamburger" id="hamburger-btn" aria-label="Menu">☰</button>
+  <a class="topbar__logo" href="#" data-panel="home">
+    <img class="u-logo-icon" src="assets/favicon.svg" alt="logo">
+    Career Copilot
+  </a>
+  <div class="topbar__status">
+    <div class="topbar__status-dot" id="api-dot"></div>
+    <span id="api-status">API not connected</span>
+  </div>
+  <div class="topbar__actions">
+    <a href="https://github.com/r4huldeveloper/Career-Copilot" target="_blank" rel="noopener"
+      class="btn btn--secondary btn--sm topbar__github">⭐ Star on GitHub</a>
+    <button type="button" class="btn btn--secondary btn--sm" data-action="show-setup">Change API Key</button>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+      <span class="theme-toggle__track">
+        <span class="theme-toggle__thumb"></span>
+      </span>
+      <span class="theme-toggle__icon" id="theme-icon">🌙</span>
+    </button>
+    <span class="topbar__badge">🇮🇳 Made for Indian Freshers</span>
+  </div>
+</header>
+
+  <!-- ── APP SHELL ─────────────────────────────────────────────────────────── -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <p class="sidebar__section-label">Tools</p>
+
+      <div class="nav-item nav-item--active" id="nav-home" data-panel="home">
+        <span class="nav-item__icon">🏠</span> Home
+      </div>
+      <div class="nav-item" id="nav-resume" data-panel="resume">
+        <span class="nav-item__icon">📄</span> Resume Analyzer
+      </div>
+      <div class="nav-item" id="nav-jd" data-panel="jd">
+        <span class="nav-item__icon">🎯</span> JD Matcher
+      </div>
+      <div class="nav-item" id="nav-interview" data-panel="interview">
+        <span class="nav-item__icon">🎤</span> Mock Interview
+      </div>
+
+      <div class="sidebar__divider"></div>
+      <p class="sidebar__section-label">Settings</p>
+
+      <div class="nav-item" data-action="show-setup" data-panel="apikey">
+        <span class="nav-item__icon">⚙</span> API &amp; Models
+      </div>
+
+      <div class="nav-item" id="nav-history" data-panel="history">
+        <span class="nav-item__icon">📜</span> Interview History
+      </div>
+      <div class="nav-item" id="nav-scores" data-panel="scores">
+        <span class="nav-item__icon">📈</span> Score Tracker
+      </div>
+
+      <div class="sidebar__api-card hidden" id="sidebar-api-card">
+        <strong>⚠️ API Key Missing</strong>
+        API key set karo tools use karne ke liye.
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- ── HOME ──────────────────────────────────────────────────────── -->
+      <section class="panel panel--active" id="panel-home">
+
+        <!-- Hero — full width -->
+        <div class="hero">
+          <div class="hero__eyebrow">✦ Free · Private · AI-Powered</div>
+          <h1 class="hero__title">
+            Your <span class="hero__title-gradient">Career Copilot</span><br>
+            for Every Role
+          </h1>
+          <p class="hero__sub">
+            Resume analyze karo, JD match karo, aur real mock interview practice karo. PM, BA, SDE, Data Science, SEO —
+            sab ke liye. Free — powered by Groq AI.
+          </p>
+          <div class="hero__stats">
+            <div class="hero__stat">
+              <div class="hero__stat-num">3</div>
+              <div class="hero__stat-lbl">AI Tools</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-num">0₹</div>
+              <div class="hero__stat-lbl">Forever Free</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-num">~2s</div>
+              <div class="hero__stat-lbl">Response Time</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-num">100%</div>
+              <div class="hero__stat-lbl">Private</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats panel — full width -->
+        <div id="stats-panel-root"></div>
+
+        <!-- Feature cards — full width -->
+        <div class="grid-2">
+          <div class="card card--clickable" data-panel="resume">
+            <div class="card__body">
+              <div class="feature-card__icon">📄</div>
+              <div class="card__title feature-card__title">Resume Analyzer</div>
+              <p class="feature-card__desc">ATS score, PM/BA rewrite, aur actionable improvements.</p>
+              <div class="feature-card__tag"><span class="tag tag--blue">Most Used</span></div>
+            </div>
+          </div>
+          <div class="card card--clickable" data-panel="jd">
+            <div class="card__body">
+              <div class="feature-card__icon">🎯</div>
+              <div class="card__title feature-card__title">JD Matcher</div>
+              <p class="feature-card__desc">JD paste karo — exact gaps aur corrections pao.</p>
+              <div class="feature-card__tag"><span class="tag tag--green">High Impact</span></div>
+            </div>
+          </div>
+          <div class="card card--clickable" data-panel="interview">
+            <div class="card__body">
+              <div class="feature-card__icon">🎤</div>
+              <div class="card__title feature-card__title">Mock Interview</div>
+              <p class="feature-card__desc">Real questions, apna jawab likho, detailed feedback pao.</p>
+              <div class="feature-card__tag"><span class="tag tag--yellow">Interactive</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card__body">
+              <div class="feature-card__icon">🔒</div>
+              <div class="card__title feature-card__title">100% Private</div>
+              <p class="feature-card__desc">Tera data kisi server pe save nahi hota. Sirf browser mein.</p>
+              <div class="feature-card__tag"><span class="tag tag--green">Zero Data Storage</span></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ── RESUME ANALYZER ────────────────────────────────────────────── -->
+      <section class="panel" id="panel-resume">
+        <div class="page-header">
+          <h2 class="page-title">Resume Analyzer</h2>
+          <p class="page-desc">
+            PM/BA lens se apna resume analyze karo — ATS score, weaknesses,
+            rewritten bullets.
+          </p>
+        </div>
+
+        <!-- Progress Steps -->
+        <div class="progress-steps mt-5">
+          <div class="progress-step progress-step--active" id="rs-1">
+            <div class="progress-step__num">1</div>
+            Role Select
+          </div>
+          <div class="progress-step" id="rs-2">
+            <div class="progress-step__num">2</div>
+            Upload
+          </div>
+          <div class="progress-step" id="rs-3">
+            <div class="progress-step__num">3</div>
+            Analyzing
+          </div>
+          <div class="progress-step" id="rs-4">
+            <div class="progress-step__num">4</div>
+            Results
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <div class="grid-2 grid-2--asymmetric">
+              <!-- Left: Inputs -->
+              <div>
+                <div class="field mb-5">
+                  <label class="field__label">Target Role</label>
+                  <select class="field__select" id="resume-role">
+                    <optgroup label="Product & Business">
+                      <option>Associate Product Manager</option>
+                      <option>Junior Product Manager</option>
+                      <option>Business Analyst</option>
+                      <option>Product Analyst</option>
+                      <option>Operations Manager</option>
+                    </optgroup>
+                    <optgroup label="Data & Analytics">
+                      <option>Data Analyst</option>
+                      <option>Data Scientist</option>
+                      <option>Machine Learning Engineer</option>
+                      <option>Business Intelligence Analyst</option>
+                    </optgroup>
+                    <optgroup label="Software Engineering">
+                      <option>Software Development Engineer (SDE-1)</option>
+                      <option>Frontend Developer</option>
+                      <option>Backend Developer</option>
+                      <option>Full Stack Developer</option>
+                      <option>DevOps Engineer</option>
+                    </optgroup>
+                    <optgroup label="Marketing & Growth">
+                      <option>Digital Marketing Executive</option>
+                      <option>SEO Executive</option>
+                      <option>Social Media Manager</option>
+                      <option>Growth Analyst</option>
+                      <option>Content Strategist</option>
+                    </optgroup>
+                    <optgroup label="Design">
+                      <option>UI/UX Designer</option>
+                      <option>Product Designer</option>
+                    </optgroup>
+                  </select>
+                </div>
+
+                <div class="field mb-3">
+                  <label class="field__label">Resume Upload</label>
+                  <div class="drop-zone" id="resume-drop-zone">
+                    <div class="drop-zone__icon">📄</div>
+                    <div class="drop-zone__title">PDF ya DOC upload karo</div>
+                    <div class="drop-zone__sub">
+                      Click karo ya drag &amp; drop — PDF, DOC, DOCX, TXT
+                    </div>
+                    <input class="d-none" type="file" id="resume-file-input" accept=".pdf,.doc,.docx,.txt">
+                  </div>
+                  <span id="resume-file-name" class="hidden u-inline-error-text"></span>
+                </div>
+
+                <div class="field-divider">ya</div>
+
+                <div class="field">
+                  <label class="field__label">Resume Text Paste Karo</label>
+                  <textarea class="field__textarea" id="resume-text"
+                    placeholder="Seedha text paste karo yahan..."></textarea>
+                </div>
+              </div>
+
+              <!-- Right: What you'll get + CTA -->
+              <div>
+                <p class="what-youll-get__label">What You'll Get</p>
+                <div class="what-youll-get">
+                  <div class="what-youll-get__item"><span class="what-youll-get__check">✓</span> Top 3 strengths &amp; weaknesses</div>
+                  <div class="what-youll-get__item"><span class="what-youll-get__check">✓</span> ATS score with explanation</div>
+                  <div class="what-youll-get__item"><span class="what-youll-get__check">✓</span> 3 quick fixes for today</div>
+                  <div class="what-youll-get__item"><span class="what-youll-get__check">✓</span> Rewritten bullets in role-specific language</div>
+                  <div class="what-youll-get__item"><span class="what-youll-get__check">✓</span> Hinglish mein — easy to understand</div>
+                </div>
+                <button type="button" class="btn btn--primary btn--full" id="resume-btn">🔍 Analyze Resume</button>
+                <div class="loading-bar mt-3" id="resume-progress">
+                  <div class="loading-bar__fill" id="resume-bar"></div>
+                </div>
+                <button type="button" class="btn btn--secondary btn--full mt-3" id="role-fit-btn">🎯 Find Best Roles</button>
+                <div class="loading-bar mt-3" id="role-fit-progress">
+                  <div class="loading-bar__fill" id="role-fit-bar"></div>
+                </div>
+                <!-- Roast button — hidden until first analysis completes -->
+                <div id="roast-trigger-row" class="hidden">
+                  <button type="button" class="rst-trigger-btn" id="roast-btn">
+                    🔥 Roast My Resume
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="resume-error" class="hidden inline-error"></div>
+
+        <div class="result-box" id="resume-result">
+          <div class="result-box__header">
+            <span class="result-box__title" id="result-box-title">📊 Analysis Results</span>
+            <span class="tag tag--green" id="result-box-tag">Complete</span>
+          </div>
+          <div class="result-box__body" id="resume-result-content"></div>
+        </div>
+
+        <div class="result-box hidden mt-4" id="role-fit-result">
+          <div class="result-box__header">
+            <span class="result-box__title">🎯 Role Fit Analysis</span>
+            <span class="tag tag--purple">AI Powered</span>
+          </div>
+          <div class="result-box__body" id="role-fit-result-content"></div>
+        </div>
+      </section>
+
+      <!-- ── JD MATCHER ─────────────────────────────────────────────────── -->
+      <section class="panel" id="panel-jd">
+        <div class="page-header">
+          <h2 class="page-title">JD Matcher</h2>
+          <p class="page-desc">
+            Job description paste karo aur resume ke exact gaps aur
+            corrections pao.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card__body">
+            <div class="grid-2">
+              <!-- JD input -->
+              <div class="field">
+                <label class="field__label">Job Description</label>
+                  <textarea class="field__textarea u-min-h-220" id="jd-text" placeholder="Full job description paste karo..."></textarea>
+              </div>
+
+              <!-- Resume input -->
+              <div>
+                <div class="field mb-3">
+                  <label class="field__label">Resume Upload</label>
+                  <div class="drop-zone u-p-4" id="jd-drop-zone">
+                    <div class="drop-zone__icon u-icon-md">
+                      📄
+                    </div>
+                    <div class="drop-zone__title">PDF ya DOC upload karo</div>
+                    <div class="drop-zone__sub">Click ya drag &amp; drop</div>
+                    <input class="d-none" type="file" id="jd-file-input" accept=".pdf,.doc,.docx,.txt">
+                  </div>
+                  <span id="jd-file-name" class="hidden u-inline-error-text"></span>
+                </div>
+
+                <div class="field-divider">ya</div>
+
+                <div class="field">
+                  <label class="field__label">Resume Text</label>
+                    <textarea class="field__textarea u-min-h-100" id="jd-resume-text" placeholder="Apna resume paste karo..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <button type="button" class="btn btn--primary" id="jd-btn">
+                🎯 Match Karo &amp; Analyze
+              </button>
+            </div>
+            <div class="loading-bar mt-3" id="jd-progress">
+              <div class="loading-bar__fill" id="jd-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="jd-error" class="hidden inline-error"></div>
+        <div class="result-box" id="jd-result">
+          <div class="result-box__header">
+            <span class="result-box__title">🎯 Match Analysis</span>
+            <span class="tag tag--blue">Ready</span>
+          </div>
+          <div class="result-box__body" id="jd-result-content"></div>
+        </div>
+      </section>
+
+      <!-- ── MOCK INTERVIEW ─────────────────────────────────────────────── -->
+      <section class="panel" id="panel-interview">
+        <div class="page-header">
+          <h2 class="page-title">Mock Interview</h2>
+          <p class="page-desc">
+            Real questions practice karo — jawab likho — detailed AI feedback
+            pao.
+          </p>
+        </div>
+
+        <div class="grid-2 mt-5">
+          <div class="card">
+            <div class="card__body">
+              <div class="field mb-4">
+                <label class="field__label">Target Role</label>
+                <select class="field__select" id="int-role">
+                  <optgroup label="Product & Business">
+                    <option>Associate Product Manager</option>
+                    <option>Business Analyst</option>
+                    <option>Product Analyst</option>
+                    <option>Operations Manager</option>
+                  </optgroup>
+                  <optgroup label="Data & Analytics">
+                    <option>Data Analyst</option>
+                    <option>Data Scientist</option>
+                    <option>Machine Learning Engineer</option>
+                    <option>Business Intelligence Analyst</option>
+                  </optgroup>
+                  <optgroup label="Software Engineering">
+                    <option>Software Development Engineer (SDE-1)</option>
+                    <option>Frontend Developer</option>
+                    <option>Backend Developer</option>
+                    <option>Full Stack Developer</option>
+                    <option>DevOps Engineer</option>
+                  </optgroup>
+                  <optgroup label="Marketing & Growth">
+                    <option>Digital Marketing Executive</option>
+                    <option>SEO Executive</option>
+                    <option>Social Media Manager</option>
+                    <option>Growth Analyst</option>
+                    <option>Content Strategist</option>
+                  </optgroup>
+                  <optgroup label="Design">
+                    <option>UI/UX Designer</option>
+                    <option>Product Designer</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="field mb-0">
+                <label class="field__label">Interview Type</label>
+                <select class="field__select" id="int-type">
+                  <option>Behavioral — HR Round</option>
+                  <option>Case Study — PM Round</option>
+                  <option>Technical — SQL / Data</option>
+                  <option>Technical — Coding / DSA</option>
+                  <option>Technical — System Design</option>
+                  <option>Product Sense</option>
+                  <option>Marketing Strategy Round</option>
+                  <option>SEO / Analytics Round</option>
+                  <option>Design Portfolio Round</option>
+                  <option>Situational — Startup Round</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card__body flex flex-col gap-3">
+              <button type="button" class="btn btn--primary btn--full" id="gen-btn">
+                ❓ Generate Question
+              </button>
+              <button type="button" class="btn btn--secondary btn--full" id="new-q-btn">
+                🔄 New Question (Different)
+              </button>
+              <p class="u-small-text u-text-muted u-text-center">
+                Pehle question generate karo, phir jawab likho neeche
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Display -->
+        <div class="question-box" id="question-box">
+          <div class="question-box__label">❓ Interview Question</div>
+          <div class="question-box__text" id="question-text"></div>
+          <div class="question-box__tags" id="question-tags"></div>
+        </div>
+
+        <!-- Answer Section -->
+        <div id="answer-section" class="hidden mt-5">
+          <div class="card">
+            <div class="card__header">
+              <div class="card__title">✍️ Apna Jawab Likho</div>
+              <div class="card__desc">
+                Jitna detail mein likh sako — AI better feedback dega
+              </div>
+            </div>
+            <div class="card__body">
+              <div class="field mb-4">
+                  <textarea class="field__textarea u-min-h-160" id="user-answer" placeholder="Yahan apna jawab likho..."></textarea>
+              </div>
+              <div class="flex gap-3">
+                <button type="button" class="btn btn--primary" id="feedback-btn">
+                  💬 Get AI Feedback
+                </button>
+                <button type="button" class="btn btn--secondary" id="tips-btn">
+                  📋 Hints / Expected Answer
+                </button>
+              </div>
+              <div class="loading-bar mt-3" id="int-progress">
+                <div class="loading-bar__fill" id="int-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chat output -->
+        <div id="int-error" class="hidden inline-error"></div>
+        <div class="chat" id="chat-container"></div>
+      </section>
+
+      <!-- ── INTERVIEW HISTORY ──────────────────────────────────────────────── -->
+      <section class="panel" id="panel-history">
+        <div class="page-header-row">
+          <div class="page-header">
+            <h2 class="page-title">Interview History</h2>
+            <p class="page-desc">Past mock interview sessions — click to expand.</p>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="clear-history-btn">Clear History</button>
+        </div>
+        <div id="history-list" class="mt-4"></div>
+      </section>
+
+      <!-- ── SCORE TRACKER ──────────────────────────────────────────────────── -->
+      <section class="panel" id="panel-scores">
+        <div class="page-header-row">
+          <div class="page-header">
+            <h2 class="page-title">📈 Score Tracker</h2>
+            <p class="page-desc">Tera ATS score history — resume improve ho raha hai ya nahi dekho.</p>
+          </div>
+          <button type="button" class="btn btn--secondary btn--sm" id="clear-scores-btn">Clear Scores</button>
+        </div>
+        <div id="score-tracker-list" class="mt-4"></div>
+      </section>
+      <!-- ── API & MODELS SETTINGS ────────────────────────────────────────── -->
+      <section class="panel" id="panel-apikey">
+        <div class="page-header">
+          <h2 class="page-title">API &amp; Provider</h2>
+          <p class="page-desc">Apna AI provider choose karo aur API key add karo. Key sirf tumhare browser mein rehti hai.</p>
+        </div>
+
+        <div class="apikey-page">
+
+          <!-- Providers — full width -->
+          <div class="apikey-page__section">
+            <p class="apikey-page__section-label">AI Provider</p>
+            <div id="provider-grid" class="provider-grid"></div>
+          </div>
+
+          <!-- Models — under provider cards -->
+          <div class="apikey-page__section mt-4">
+            <p class="apikey-page__section-label">Model</p>
+            <div id="model-grid" class="model-grid"></div>
+          </div>
+
+          <!-- Key panel — full width below -->
+          <div class="apikey-page__section mt-6">
+            <div id="key-panel"></div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ── FOOTER ────────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <span class="footer-note">Built by Rahul Sharma · AGPL-3.0 license</span>
+    <div class="footer-links">
+
+      <a class="footer-link" href="/cdn-cgi/l/email-protection#24474556414156474b544d484b501410644349454d480a474b49" target="_blank" rel="noopener">
+        📩 Email Us
+      </a>
+      <a class="footer-link" href="https://x.com/careercopilot04" target="_blank" rel="noopener">
+        𝕏 Follow on X
+      </a>
+      <a class="footer-link" href="https://linkedin.com/in/ra4hul" target="_blank" rel="noopener">
+        in LinkedIn
+      </a>
+      <a class="footer-link" href="https://github.com/r4huldeveloper/Career-Copilot" target="_blank" rel="noopener">
+        ⭐ GitHub
+      </a>
+    </div>
+  </footer>
+
+
+  <!-- ES Modules — browser natively supports this, no bundler needed -->
+  <script type="module" src="src/app.js"></script>
+</body>
+
+</html>
